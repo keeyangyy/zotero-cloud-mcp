@@ -41,11 +41,11 @@
 | 9 | 添加测试标签并读回 | PASS（含重复跳过） |
 | 10 | 创建测试分类并归档测试条目 | PASS（create/add/rename/replace/remove） |
 | 11 | 版本冲突返回 412 | PASS（update_note 与 update_item 均返回 VERSION_CONFLICT） |
-| 12 | 验证用户确认策略 | PASS（工具层：描述含确认要求、无 confirmed 参数）；对话层 NOT TESTED（待 P5） |
+| 12 | 验证用户确认策略 | PASS（工具层：描述含确认要求、无 confirmed 参数；ChatGPT 对话层：先展示预览等待“确认”后再调用 update_note，见 acceptance-report A17） |
 | 13 | 清理所有测试对象 | PASS（回收站永久删除；统计回归基线） |
-| 14 | ChatGPT 网页端实际调用核心工具 | NOT TESTED（待 P5） |
+| 14 | ChatGPT 网页端实际调用核心工具 | PASS（8 个只读工具 + create_note / add_tags / update_note 经 ChatGPT 实际调用；update_item / manage_collection / set_item_collections 由 MCP 脚本真实验收 PASS） |
 
-科研场景端到端测试（A/B/C，含 ChatGPT 端分析并写笔记）待 P5 执行，状态 NOT TESTED。
+科研场景端到端测试（A/B/C：搜索 → 读批注与全文并分析偏置控制结构/反馈信号/控制算法 → 写分析笔记并加 “Bias Control” 标签）已在 ChatGPT 网页端执行并 PASS；ChatGPT 生成的测试笔记随后已从回收站永久删除，库统计回到基线。详细证据见 [docs/acceptance-report.md](acceptance-report.md) §2.1。
 
 ### 执行方式与注意事项
 

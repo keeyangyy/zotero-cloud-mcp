@@ -101,6 +101,7 @@ Schema 数据由 Zotero 官方 Schema（当前 version 42）生成，`update_ite
 - [docs/api-design.md](docs/api-design.md) — 工具接口、返回结构、错误码与分页
 - [docs/security.md](docs/security.md) — 认证、密钥管理与写入安全
 - [docs/testing.md](docs/testing.md) — 测试策略与验收
+- [docs/acceptance-report.md](docs/acceptance-report.md) — 真实 API 与 ChatGPT 网页端实测验收报告
 
 ## 已知限制
 
