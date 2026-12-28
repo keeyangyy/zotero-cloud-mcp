@@ -168,22 +168,25 @@ test('list_collections: paths, recursion, parent filter and unknown parent', asy
     zitem('CHILD001', { itemType: 'collection', name: 'Child', parentCollection: 'TOPCOL01' }, { meta: { numItems: 1, numCollections: 1 } }),
     zitem('GRAND001', { itemType: 'collection', name: 'Grand', parentCollection: 'CHILD001' }, { meta: { numItems: 0, numCollections: 0 } }),
     zitem('OTHER001', { itemType: 'collection', name: 'Other', parentCollection: false }, { meta: { numItems: 0, numCollections: 0 } }),
+    zitem('DELCOL01', { itemType: 'collection', name: 'Deleted', parentCollection: false, deleted: true }, { meta: { numItems: 0, numCollections: 0 } }),
   ]
   const client = mockClient((req) => {
     assert.equal(req.url.pathname, '/users/123/collections')
-    return { status: 200, body: cols, headers: { 'Total-Results': '4', 'Last-Modified-Version': '77' } }
+    return { status: 200, body: cols, headers: { 'Total-Results': String(cols.length), 'Last-Modified-Version': '77' } }
   })
 
   const all = await run(() => T.listCollections(client, {}))
   const dAll = dataOf(all)
   assert.equal(dAll.collections.length, 4)
   assert.equal((all as any).pagination.total_results, 4)
+  assert.equal(dAll.collections.some((c: any) => c.collection_key === 'DELCOL01'), false)
   assert.equal((all as any).meta.library_version, 77)
   const byKey = Object.fromEntries(dAll.collections.map((c: any) => [c.collection_key, c]))
   assert.equal(byKey.TOPCOL01.path, 'Root')
   assert.equal(byKey.TOPCOL01.parent_key, null)
   assert.equal(byKey.TOPCOL01.num_items, 2)
   assert.equal(byKey.TOPCOL01.num_collections, 1)
+  assert.equal(byKey.TOPCOL01.version, 1)
   assert.equal(byKey.GRAND001.path, 'Root / Child / Grand')
 
   const direct = await run(() => T.listCollections(client, { parent_key: 'TOPCOL01', recursive: false }))

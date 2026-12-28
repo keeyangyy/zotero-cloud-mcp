@@ -87,7 +87,7 @@
 参数：`parent_key?`、`recursive?`（默认 true）、`limit?`（默认 200，最大 500）、`cursor?`。
 
 实现：分页读取全部 `/collections` 后在服务端建树（不依赖 Zotero 不存在的 parent 参数）。
-返回 `data.collections[]`：`collection_key, name, parent_key, path, num_items, num_collections`，按 path 排序。
+返回 `data.collections[]`：`collection_key, name, parent_key, path, num_items, num_collections, version`，按 path 排序（`version` 供 `manage_collection(rename)` 的 `expected_version` 使用；已移至 Trash 的 collection 会被过滤，不出现在列表中）。
 - `recursive=false` 只返回直接子级；`parent_key` 指定时返回其后代（不含自身）。
 - 未知 `parent_key` 返回 `ITEM_NOT_FOUND`。
 

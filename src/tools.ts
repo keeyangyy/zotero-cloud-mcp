@@ -306,8 +306,14 @@ function collectionParentOf(c: ZoteroItem): string | null {
   return typeof p === 'string' && p ? p : null
 }
 
+function isDeletedCollection(c: ZoteroItem): boolean {
+  const d = c.data?.deleted
+  return d === true || d === 1 || d === '1'
+}
+
 async function fetchAllCollections(client: ZoteroClient) {
-  return client.fetchAllPages<ZoteroItem>('/collections', {}, 2000)
+  const all = await client.fetchAllPages<ZoteroItem>('/collections', {}, 2000)
+  return { ...all, items: all.items.filter((c) => !isDeletedCollection(c)) }
 }
 
 export async function listCollections(client: ZoteroClient, args: ListCollectionsArgs): Promise<Envelope> {
@@ -375,6 +381,7 @@ export async function listCollections(client: ZoteroClient, args: ListCollection
       path: pathOf(collectionKeyOf(c)),
       num_items: typeof c.meta?.numItems === 'number' ? c.meta.numItems : null,
       num_collections: typeof c.meta?.numCollections === 'number' ? c.meta.numCollections : null,
+      version: c.version ?? c.data?.version ?? null,
     }))
     .sort((a, b) => a.path.localeCompare(b.path))
 

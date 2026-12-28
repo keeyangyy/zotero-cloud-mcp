@@ -26,28 +26,32 @@
 
 ## 4. 真实 Zotero API 验收（端到端）
 
-通过已部署 Worker（`https://zotero-cloud-mcp.keeyangyy.workers.dev`）+ 真实 OAuth 授权 + 真实 Zotero Key 执行。测试创建专用临时笔记/标签/分类并清理，不修改原有论文。
-
-验收项（对应规范 §11）：
+2026-12-29 通过已部署 Worker（`https://zotero-cloud-mcp.keeyangyy.workers.dev`）+ 真实 OAuth 授权 + 真实 Zotero Key 执行。完整证据见 [docs/acceptance-report.md](acceptance-report.md)。测试创建专用临时笔记、标签、分类与临时 Book 条目，验收后在 Zotero Web Library 回收站中永久删除，未修改任何原有论文；清理后库统计回到基线（items/top 725、collections 146、tags 322、top notes 11）。
 
 | # | 验收项 | 状态 |
 | --- | --- | --- |
-| 1 | 搜索真实 MZM Bias Control 论文 | 待执行 |
-| 2 | 按分类筛选论文 | 待执行 |
-| 3 | 读取完整论文元数据 | 待执行 |
-| 4 | 读取 Zotero 全文索引 | 待执行 |
-| 5 | 分段读取长文本 | 待执行 |
-| 6 | 读取历史笔记 | 待执行 |
-| 7 | 读取 PDF 高亮和批注 | 待执行 |
-| 8 | 创建测试笔记并读回 | 待执行 |
-| 9 | 添加测试标签并读回 | 待执行 |
-| 10 | 创建测试分类并归档测试条目 | 待执行 |
-| 11 | 版本冲突返回 412 / VERSION_CONFLICT | 待执行 |
-| 12 | 验证用户确认策略 | 待执行（服务端仅工具描述约束，对话层待 ChatGPT 验收） |
-| 13 | 清理所有测试对象 | 待执行 |
-| 14 | ChatGPT 网页端实际调用核心工具 | 待执行（P5，需要用户配合） |
+| 1 | 搜索真实 MZM Bias Control 论文 | PASS（127 条结果，返回 10 条含标题/作者/年份/摘要） |
+| 2 | 按分类筛选论文 | PASS（total_results=16 与分类 num_items 一致） |
+| 3 | 读取完整论文元数据 | PASS |
+| 4 | 读取 Zotero 全文索引 | PASS（自动选择唯一 PDF 附件，25669 字符） |
+| 5 | 分段读取长文本 | PASS（1000+1000 拼接一致，尾部 has_more=false） |
+| 6 | 读取历史笔记 | PASS（24555 字符；短 note 未过滤） |
+| 7 | 读取 PDF 高亮和批注 | PASS（5 条 annotation，position 解析为对象） |
+| 8 | 创建测试笔记并读回 | PASS（verified=true） |
+| 9 | 添加测试标签并读回 | PASS（含重复跳过） |
+| 10 | 创建测试分类并归档测试条目 | PASS（create/add/rename/replace/remove） |
+| 11 | 版本冲突返回 412 | PASS（update_note 与 update_item 均返回 VERSION_CONFLICT） |
+| 12 | 验证用户确认策略 | PASS（工具层：描述含确认要求、无 confirmed 参数）；对话层 NOT TESTED（待 P5） |
+| 13 | 清理所有测试对象 | PASS（回收站永久删除；统计回归基线） |
+| 14 | ChatGPT 网页端实际调用核心工具 | NOT TESTED（待 P5） |
 
-科研场景端到端测试（A/B/C）也将记录在 `docs/acceptance-report.md`。
+科研场景端到端测试（A/B/C，含 ChatGPT 端分析并写笔记）待 P5 执行，状态 NOT TESTED。
+
+### 执行方式与注意事项
+
+- 使用临时 OAuth 客户端（DCR + PKCE S256），在浏览器完成 Worker 同意页与 GitHub 授权，取得 token 后通过 MCP 客户端调用已部署 Worker。
+- 真实 API 写入测试对象：测试笔记、测试标签、测试分类、临时 Book 条目；清理用 Zotero Web Library（回收站 → Delete Permanently），不通过 MCP 删除工具，不触碰用户原有回收站条目。
+- 临时 OAuth token/脚本仅存放于本地 tmp 验收目录，不进入仓库；报告不含 Key、Token、OAuth secret、User ID 等。
 
 ## 5. 真实 API 已知事实（前期 T01–T18 实测，2026-12-28）
 
