@@ -1,0 +1,29 @@
+{
+  "name": "zotero-cloud-mcp",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.jsonc --ip 127.0.0.1 --port 8787 --var ORIGIN:http://127.0.0.1:8787",
+    "test": "node --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "bundle": "wrangler deploy --dry-run --outdir dist",
+    "integration": "npm run bundle && node tests/worker.mjs",
+    "schema": "node scripts/fetch-schema.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "agents": "^0.38.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.0.0"
+  }
+}
