@@ -26,7 +26,7 @@
 
 ## 4. 真实 Zotero API 验收（端到端）
 
-2026-12-29 通过已部署 Worker（`https://zotero-cloud-mcp.keeyangyy.workers.dev`）+ 真实 OAuth 授权 + 真实 Zotero Key 执行。完整证据见 [docs/acceptance-report.md](acceptance-report.md)。测试创建专用临时笔记、标签、分类与临时 Book 条目，验收后在 Zotero Web Library 回收站中永久删除，未修改任何原有论文；清理后库统计回到基线（items/top 725、collections 146、tags 322、top notes 11）。
+2026-12-29 通过已部署 Worker（`https://<worker>.<subdomain>.workers.dev`）+ 真实 OAuth 授权 + 真实 Zotero Key 执行。完整证据见 [docs/acceptance-report.md](acceptance-report.md)。测试创建专用临时笔记、标签、分类与临时 Book 条目，验收后在 Zotero Web Library 回收站中永久删除，未修改任何原有论文；清理后库统计回到基线（items/top 725、collections 146、tags 322、top notes 11）。
 
 | # | 验收项 | 状态 |
 | --- | --- | --- |
