@@ -2,6 +2,7 @@ import type { OAuthHelpers } from '@cloudflare/workers-oauth-provider'
 
 export interface Env {
   ORIGIN: string
+  ZOTERO_BASE_URL: string
   ZOTERO_USER_ID: string
   ZOTERO_API_KEY: string
   GITHUB_CLIENT_ID: string

@@ -16,6 +16,7 @@ const mf = new Miniflare(
       GITHUB_CLIENT_SECRET: 'test',
       ZOTERO_USER_ID: '1',
       ZOTERO_API_KEY: 'test',
+      ZOTERO_BASE_URL: 'https://api.zotero.org',
     },
     outboundService: () => new Response(null, { status: 500 }),
   }),

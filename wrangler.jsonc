@@ -8,6 +8,7 @@
   "observability": { "enabled": false },
   "vars": {
     "ORIGIN": "",
+    "ZOTERO_BASE_URL": "https://api.zotero.org",
     "ZOTERO_USER_ID": "",
     "ALLOWED_GITHUB_USER_ID": "",
     "GITHUB_CLIENT_ID": ""

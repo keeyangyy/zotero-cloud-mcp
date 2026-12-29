@@ -303,6 +303,7 @@ export function mcpHandler(env: Env) {
         new ZoteroClient({
           apiKey: env.ZOTERO_API_KEY,
           userId: env.ZOTERO_USER_ID,
+          baseUrl: env.ZOTERO_BASE_URL,
         }),
       ),
     { route: '/mcp' },

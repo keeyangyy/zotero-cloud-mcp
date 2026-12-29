@@ -9,11 +9,19 @@ export default {
     if (
       url.origin !== env.ORIGIN ||
       !env.ZOTERO_API_KEY ||
+      !env.ZOTERO_BASE_URL ||
       !/^\d+$/.test(env.ZOTERO_USER_ID ?? '') ||
       !env.GITHUB_CLIENT_SECRET ||
       !env.GITHUB_CLIENT_ID ||
       !/^\d+$/.test(env.ALLOWED_GITHUB_USER_ID ?? '')
     ) {
+      return new Response('Not configured', { status: 503 })
+    }
+    try {
+      const base = new URL(env.ZOTERO_BASE_URL)
+      if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash)
+        throw new Error('invalid base url')
+    } catch {
       return new Response('Not configured', { status: 503 })
     }
     const provider = new OAuthProvider<Env>({

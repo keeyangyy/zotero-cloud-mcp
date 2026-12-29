@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { AppError } from '../src/errors.ts'
-import { parseBatchSuccess } from '../src/zotero.ts'
-import { mockClient, type MockRequest } from './mock.ts'
+import { parseBatchSuccess, ZoteroClient } from '../src/zotero.ts'
+import { makeFetch, mockClient, type MockRequest } from './mock.ts'
 
 test('client sends Zotero headers, url and parses library version', async () => {
   let seen: MockRequest | null = null
@@ -19,8 +19,23 @@ test('client sends Zotero headers, url and parses library version', async () => 
   assert.equal(seen!.headers.get('User-Agent'), 'zotero-cloud-mcp/0.1.0')
 })
 
-test('403/401 map to PERMISSION_DENIED', async () => {
-  const client = mockClient(() => ({ status: 403, text: 'Forbidden' }))
+test('client base URL is configurable', async () => {
+  let seen: MockRequest | null = null
+  const client = new ZoteroClient({
+    apiKey: 'test-key',
+    userId: '123',
+    baseUrl: 'https://zotero.example/api',
+    fetchImpl: makeFetch((req) => {
+      seen = req
+      return { status: 200, body: { ok: 1 } }
+    }),
+  })
+  await client.request('/items/ITEM0001')
+  assert.equal(seen!.url.origin, 'https://zotero.example')
+  assert.equal(seen!.url.pathname, '/api/users/123/items/ITEM0001')
+})
+
+test('403/401 map to PERMISSION_DENIED', async () => {  const client = mockClient(() => ({ status: 403, text: 'Forbidden' }))
   await assert.rejects(
     () => client.request('/items/ITEM0001'),
     (e: any) => e instanceof AppError && e.code === 'PERMISSION_DENIED',
