@@ -58,7 +58,7 @@ Cloudflare Worker
 4. 复制 `wrangler.jsonc` 为 `wrangler.local.jsonc`（已在 `.gitignore` 中），填写：
    - `vars.ORIGIN`：Worker 源地址，例如 `https://zotero-cloud-mcp.<subdomain>.workers.dev`
    - `vars.ZOTERO_BASE_URL`：上游 Zotero Web API 基址，模板已填 `https://api.zotero.org`；换源时修改（HTTPS，无查询参数）
-   - `vars.ZOTERO_USER_ID`：Zotero 数字用户 ID（来自 `GET https://api.zotero.org/keys/current`）
+   - `vars.ZOTERO_USER_ID`：Zotero 数字用户 ID（可用 `curl -H "Zotero-API-Key: <key>" https://api.zotero.org/keys/current` 查看返回的 `userID`）
    - `vars.ALLOWED_GITHUB_USER_ID`：允许登录的 GitHub 数字 ID（`gh api user --jq .id`）
    - `vars.GITHUB_CLIENT_ID`：GitHub OAuth App 的 Client ID
    - `kv_namespaces[0].id`：上一步创建的 KV namespace ID，binding 必须为 `OAUTH_KV`

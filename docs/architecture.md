@@ -15,7 +15,7 @@ Cloudflare Worker: zotero-cloud-mcp
   ├─ MCP Server（@modelcontextprotocol/server + agents/mcp/server）
   │    └─ 14 个工具（src/tools.ts）
   └─ ZoteroClient（src/zotero.ts）
-       └─ Zotero Web API v3：https://api.zotero.org/users/{ZOTERO_USER_ID}/...
+       └─ Zotero Web API v3：{ZOTERO_BASE_URL}/users/{ZOTERO_USER_ID}/...（默认 `https://api.zotero.org`）
 ```
 
 - `src/index.ts`：配置完整性检查（缺失返回 503 Not configured）与 OAuthProvider 装配。

@@ -24,7 +24,7 @@
 
 ### Worker → Zotero
 
-- `ZOTERO_API_KEY` 只存在 Cloudflare Secrets；通过请求头 `Zotero-API-Key` 发送到 `https://api.zotero.org`。
+- `ZOTERO_API_KEY` 只存在 Cloudflare Secrets；通过请求头 `Zotero-API-Key` 发送到配置的 `ZOTERO_BASE_URL`（默认 `https://api.zotero.org`）。
 - 不通过工具参数传递 API Key；User ID 在服务端配置（`ZOTERO_USER_ID`）。
 - 建议 Zotero Key 权限：Library Read + Write + Notes（不需要 Files）；只读/写入用途明确。
 
@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | `ZOTERO_API_KEY` | Cloudflare Worker Secret | 否 |
 | `GITHUB_CLIENT_SECRET` | Cloudflare Worker Secret | 否 |
-| `GITHUB_CLIENT_ID` / `ALLOWED_GITHUB_USER_ID` / `ZOTERO_USER_ID` / `ORIGIN` | `wrangler.local.jsonc`（gitignored）或 Worker vars | 否（公开仓库只保留占位符） |
+| `GITHUB_CLIENT_ID` / `ALLOWED_GITHUB_USER_ID` / `ZOTERO_USER_ID` / `ZOTERO_BASE_URL` / `ORIGIN` | `wrangler.local.jsonc`（gitignored）或 Worker vars | 否（公开仓库只保留占位符） |
 | `OAUTH_KV` 绑定 | Cloudflare KV namespace | 仅 ID 在本地配置 |
 
 - `.gitignore` 排除 `wrangler.local.jsonc`、`.dev.vars*`、`.env*`、`node_modules/`、`dist/`、`.wrangler/`、`tmp/`。
