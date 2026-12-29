@@ -29,13 +29,12 @@ export interface ZoteroResponse {
 export interface ZoteroClientOptions {
   apiKey: string
   userId: string
-  baseUrl?: string
+  baseUrl: string
   fetchImpl?: typeof fetch
   timeoutMs?: number
   maxResponseChars?: number
 }
 
-const DEFAULT_BASE = 'https://api.zotero.org'
 const DEFAULT_TIMEOUT_MS = 15_000
 const DEFAULT_MAX_RESPONSE_CHARS = 4_000_000
 
@@ -126,7 +125,7 @@ export class ZoteroClient {
   constructor(options: ZoteroClientOptions) {
     this.apiKey = options.apiKey
     this.userId = options.userId
-    this.baseUrl = (options.baseUrl ?? DEFAULT_BASE).replace(/\/+$/, '')
+    this.baseUrl = options.baseUrl.replace(/\/+$/, '')
     this.fetchImpl = options.fetchImpl ?? ((...args: Parameters<typeof fetch>) => fetch(...args))
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
     this.maxResponseChars = options.maxResponseChars ?? DEFAULT_MAX_RESPONSE_CHARS

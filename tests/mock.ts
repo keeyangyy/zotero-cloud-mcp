@@ -42,7 +42,12 @@ export function makeFetch(route: Route): typeof fetch {
 }
 
 export function mockClient(route: Route): ZoteroClient {
-  return new ZoteroClient({ apiKey: 'test-key', userId: '123', fetchImpl: makeFetch(route) })
+  return new ZoteroClient({
+    apiKey: 'test-key',
+    userId: '123',
+    baseUrl: 'https://api.zotero.org',
+    fetchImpl: makeFetch(route),
+  })
 }
 
 export function zitem(
